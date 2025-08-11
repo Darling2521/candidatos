@@ -1,0 +1,73 @@
+<h2 class="form-title">Nuevo Candidato</h2>
+
+<form (ngSubmit)="guardarCandidato()" #candidatoForm="ngForm" class="candidate-form">
+
+  <!-- Nombre -->
+  <div class="form-group">
+    <label class="form-label">Nombre</label>
+    <input 
+      type="text" 
+      [(ngModel)]="candidato.nombre" 
+      name="nombre" 
+      required
+      placeholder="Ingresa el nombre completo"
+      class="form-input"
+    />
+  </div>
+
+  <!-- Edad -->
+  <div class="form-group">
+    <label class="form-label">Edad</label>
+    <input 
+      type="number" 
+      [(ngModel)]="candidato.edad" 
+      name="edad" 
+      required
+      min="18"
+      max="100"
+      placeholder="Ej: 25"
+      class="form-input"
+    />
+  </div>
+
+  <!-- Experiencia -->
+  <div class="form-group">
+    <label class="form-label">Experiencia (años)</label>
+    <input 
+      type="number" 
+      [(ngModel)]="candidato.experiencia_laboral_anios" 
+      name="experiencia" 
+      required
+      min="0"
+      max="50"
+      placeholder="Ej: 3"
+      class="form-input"
+    />
+  </div>
+
+  <!-- Nivel de Estudios -->
+  <div class="form-group">
+    <label class="form-label">Nivel de Estudios</label>
+    <input 
+      type="text" 
+      [(ngModel)]="candidato.nivel_estudios" 
+      name="nivel_estudios" 
+      required
+      placeholder="Ej: Licenciatura en Ingeniería"
+      class="form-input"
+    />
+  </div>
+
+  <!-- Botones -->
+  <div class="form-buttons">
+    <button 
+      type="submit" 
+      [disabled]="!candidatoForm.form.valid"
+      class="btn btn-save">
+      Guardar
+    </button>
+    <a routerLink="/" class="btn btn-cancel">
+      Cancelar
+    </a>
+  </div>
+</form>

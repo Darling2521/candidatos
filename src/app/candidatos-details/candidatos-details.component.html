@@ -1,0 +1,33 @@
+<h2 class="details-title">Detalles del Candidato</h2>
+
+<div *ngIf="candidato" class="candidate-details">
+  <div class="detail-item">
+    <span class="detail-label">Nombre:</span>
+    <span class="detail-value">{{ candidato.nombre }}</span>
+  </div>
+  
+  <div class="detail-item">
+    <span class="detail-label">Edad:</span>
+    <span class="detail-value">{{ candidato.edad }} años</span>
+  </div>
+  
+  <div class="detail-item">
+    <span class="detail-label">Experiencia:</span>
+    <span class="detail-value">{{ candidato.experiencia_laboral_anios }} años</span>
+  </div>
+  
+  <div class="detail-item">
+    <span class="detail-label">Nivel de Estudios:</span>
+    <span class="detail-value">{{ candidato.nivel_estudios }}</span>
+  </div>
+
+  <!-- Botones de acción adicionales (opcional) -->
+  <div class="actions-section">
+    <a routerLink="/" class="btn btn-back">Volver a la lista</a>
+    <a [routerLink]="['/candidatos/editar', candidato.id]" class="btn btn-edit">Editar</a>
+  </div>
+</div>
+
+<div *ngIf="!candidato" class="loading">
+  Cargando información del candidato...
+</div>

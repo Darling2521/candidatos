@@ -1,0 +1,40 @@
+<h2 class="page-title">Lista de Candidatos</h2>
+
+<table class="candidates-table">
+  <thead class="table-header">
+    <tr>
+      <th>Nombre</th>
+      <th>Edad</th>
+      <th>Experiencia (años)</th>
+      <th>Estudios</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of candidatos" class="table-row">
+      <td class="table-cell">{{ c.nombre }}</td>
+      <td class="table-cell">{{ c.edad }}</td>
+      <td class="table-cell">{{ c.experiencia_laboral_anios }}</td>
+      <td class="table-cell">{{ c.nivel_estudios }}</td>
+      <td class="table-cell actions-cell">
+        
+        <!-- Botón para ver detalles -->
+        <a [routerLink]="['/candidatos', c.id]" class="btn btn-view">
+          Ver
+        </a>
+
+        <!-- Botón para eliminar -->
+        <button (click)="deleteCandidato(c.id!)" class="btn btn-delete">
+          Eliminar
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Botón para crear nuevo -->
+<div class="new-candidate-section">
+  <a [routerLink]="['/candidatos/nuevo']" class="btn btn-new">
+    Nuevo Candidato
+  </a>
+</div>
